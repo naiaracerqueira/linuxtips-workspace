@@ -1,5 +1,10 @@
 # Linux
 
+1. [Conceitos](#conceitos)
+2. [História](#história)
+3. [Instalação](#instalação)
+4. [Diretórios](#diretórios)
+
 ## Conceitos
 - Kernel: comunicação entre o hardware e o sistema, é a espinha dorsal
 - Unix: família de sistemas operativos multitarefa e multiutilizador desenvolvida originalmente na década de 1960/1970
@@ -39,7 +44,7 @@ Distribuições: Linux + bibliotecas + ferramentas em um instalador.
     - Ubunu Pro: para empresas
     - Ubuntu Core: embedados
 
-## Diretórios Linux
+## Diretórios
 
 **Organização por níveis**
 
