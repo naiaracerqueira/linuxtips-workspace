@@ -4,9 +4,7 @@
 2. [Comandos](#comandos)
 3. [Manipulação de arquivos](#manipulação-de-arquivos)
 4. [Atalhos](#atalhos)
-5. [Diretórios Linux](#diretórios-linux)
-6. [Monitoramento e Qualidade](#monitoramento-e-qualidade)
-7. [Administração de usuários](#administração-de-usuários)
+5. [Administração de usuários](#administração-de-usuários)
 
 ## Conceitos
 
