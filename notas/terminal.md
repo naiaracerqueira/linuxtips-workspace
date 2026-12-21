@@ -113,7 +113,7 @@ lrwxrwxrwx  1 root root       22 Oct 24 03:46  zoom -> /opt/zoom/ZoomLauncher
 | nano / vim | Abre conteúdo do arquivo |
 | source | Lê alguns arquivos específicos |
 | head / tail | Lê 10 primeiras / últimas linhas do arquivo |
-| echo X | Printa |
+| echo $HOME | Exibe frase ou valor de variável na tela |
 | echo 'frase' > arquivo.txt | Sobrescreve tudo no arquivo pela frase |
 | echo 'frase' >> arquivo.txt | Acrescenta frase na última linha do arquivo |
 
