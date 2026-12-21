@@ -38,3 +38,39 @@ Distribuições: Linux + bibliotecas + ferramentas em um instalador.
     - Ubuntu Server: utilizado em clouds
     - Ubunu Pro: para empresas
     - Ubuntu Core: embedados
+
+## Diretórios Linux
+
+**Organização por níveis**
+
+| Exemplo | Nível |
+| -- | -- |
+| /	| primeiro nível |
+| /var | segundo nível |
+| /var/log | terceiro nível |
+
+**Principais diretórios**
+
+| Diretórios | Obs |
+| -- | -- |
+| /	| Diretório raiz |
+| /bin	| Binários: executáveis (verde) e link simbolicos / atalhos (azul claro) |
+| /boot	| Arquivos de inicialização do sistema |
+| /dev	| Dispositivos que podem ser de caractere (transferem informações) ou de bloco (armazenam informações) e diretório |
+| /etc	| "Editable text configuration": configurações do sistema |
+| /home	| Diretório dos outros usuários |
+| /lib	| Bibliotecas do sistema (*.so) |
+| /lib/modules | Módulos do kernel |
+| /media | Mídia removível, tipo USB, CD-ROM |
+| /mnt | Pontos de montagem temporários |
+| /opt | Instalações que não fazem parte da distribuição por default |
+| /proc | Processos e infos do kernel; diretórios numéricas se referem aos PIDs |
+| /root	| Diretório do usuário administrador do sistema (root) |
+| /run | Informações sobre processos em execução (runtime) |
+| /sbin | Binários que somente o root (s = super) pode usar |
+| /srv | Dados de serviços |
+| /sys | Informações dinâmicas sobre o kernel |
+| /tmp | Diretório temporário (apaga no boot) |
+| /usr | Diretório com diretórios similares ao do raiz, mas de uso universal (todos os usuários) |
+| /var	| Dados variáveis como logs, mensagens, impressão, cache, etc. |
+| /var/log | Arquivos de log do sistema |
