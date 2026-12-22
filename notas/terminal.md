@@ -146,6 +146,9 @@ lrwxrwxrwx  1 root root       22 Oct 24 03:46  zoom -> /opt/zoom/ZoomLauncher
 | ctrl+a | Vai para início do comando |
 | ctrl+e | Vai para final do comando |
 | ctrl+c | Para comando que está rodando |
+| ctrl+u | Apaga tudo do início da linha até o cursor |
+| ctrl+y | Traz o texto apagado de volta |
+
 
 ## Administração de usuários
 
