@@ -118,15 +118,18 @@ lrwxrwxrwx  1 root root       22 Oct 24 03:46  zoom -> /opt/zoom/ZoomLauncher
 | echo 'frase' >> arquivo.txt | Acrescenta frase na última linha do arquivo |
 
 **Empacotar e compactar**
+- Empacotar: organizar e manter o mesmo tamanho
+- Compactar: colocar no pacote e comprimir
+
 | Comando | Obs |
 | -- | -- |
-| tar -z | Compacta em formato *.gzip |
+| tar -c | Cria um pacote *.tar |
+| tar -z | Compacta em formato *.gz (gzip) |
 | tar -f | Fica sempre no final, indica o arquivo que será criado |
 | tar -v | Verboso |
-| tar -c | Cria um pacote |
-| tar -czf *path_arquivo.tar.gz* *diretorio_a_ser_compactado* | Compacta e comprime o diretório |
+| tar -czf *path_arquivo.tar.gz* *diretorio_a_ser_compactado* | Empacota e compacta o diretório |
 | tar -t | Visualiza conteúdo do pacote |
-| tar -tzf *arquivo.tar.gz* | Ver conteúdo do arquivo |
+| tar -tzf *arquivo.tar.gz* | Ver conteúdo de arquivo compactado |
 | tar -x | Descompacta |
 | tar -xzf *arquivo.tar.gz* | Descompacta o arquivo |
 | gzip | Compacta projetos |
