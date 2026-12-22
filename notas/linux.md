@@ -27,6 +27,8 @@ Fundou também o Free Software Foundation (software livre, não referente a grat
 
 Quando você pensa em servidores, cloud, containers, IoT, smartphones (Android) e supercomputadores, está pensando em Linux - mesmo que não saiba disso. Mais de 90% da infraestrutura da internet roda Linux. Quase 100% das empresas Fortune 500 usam Linux nos seus ambientes. E tem mais: 100% dos supercomputadores do TOP500 rodam Linux!
 
+Linus também criou o git, para gerenciar o Kernel Linux, sendo desenvolvido por mais de 1000 pessoas no mundo todo.
+
 Distribuições: Linux + bibliotecas + ferramentas em um instalador.
 - Ubuntu Server: servidores como, VM, EC2, módulo Kubernets
 - Debian: mais estáveis, com softwares mais testados (mas mais antigos)

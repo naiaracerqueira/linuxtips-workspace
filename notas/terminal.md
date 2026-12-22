@@ -59,7 +59,6 @@ O comando `ls -lha` retorna:
 ```
 drwxr-xr-x   4 root root 4.0K Apr  2 14:44 boot
 ```
-Que são
 - d → significa que é um diretório
     - \- → arquivos de texto
     - l → link simbólico
@@ -118,6 +117,7 @@ lrwxrwxrwx  1 root root       22 Oct 24 03:46  zoom -> /opt/zoom/ZoomLauncher
 | echo 'frase' >> arquivo.txt | Acrescenta frase na última linha do arquivo |
 
 **Empacotar e compactar**
+
 - Empacotar: organizar e manter o mesmo tamanho
 - Compactar: colocar no pacote e comprimir
 
