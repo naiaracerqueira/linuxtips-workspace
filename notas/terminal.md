@@ -7,6 +7,10 @@
 
 ## Comandos
 
+- Caminho absoluto começa com "/", descrevendo o caminho desde a raiz, independente de onde se está agora. Caminho relativo não começa com "/" e parte do diretório atual.
+- "." representa o diretório atual.
+- ".." representa o diretório pai, um nível acima.
+
 | Comando | Obs |
 | -- | -- |
 | sudo | Permissões do root por tempo limitado |
