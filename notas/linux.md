@@ -6,10 +6,20 @@
 4. [Diretórios](#diretórios)
 
 ## Conceitos
-- Kernel: comunicação entre o hardware e o sistema, é a espinha dorsal
+- Kernel: comunicação entre o hardware e o sistema, é a espinha dorsal: gerencia memória, processos, dispositivos, arquivos e rede.
+- Sistema operacional: conjunto que torna o computador utilizável: o kernel mais as ferramentas e bibliotecas essenciais, o shell e os serviços básicos. No caso do Linux, muitas dessas peças vêm do projeto GNU, por isso algumas pessoas chamam o sistema de GNU/Linux.
+- Distribuição (ou "distro"): sistema operacional completo, montado e mantido por uma comunidade ou empresa a partir do kernel Linux, com escolhas próprias sobre:
+    - Gerenciador de pacotes: apt no Debian e Ubuntu, dnf no Fedora, pacman no Arch
+    - Interface gráfica: GNOME, KDE Plasma, XFCE ou nenhuma, como é comum em servidores
+    - Programas pré-instalados e configurações padrão
+    - Ciclo de atualização: versões fixas (Debian, Ubuntu) ou atualização contínua (Arch)
+    - Suporte: comunitário ou comercial (como o do Red Hat Enterprise Linux)
 - Unix: família de sistemas operativos multitarefa e multiutilizador desenvolvida originalmente na década de 1960/1970
 - LTS: release de "long term support"
 - SSH (Secure Shell): protocolo de rede criptográfico projetado para permitir acesso remoto seguro e execução de comandos em servidores através de redes não confiáveis. Criptografia de chave pública e privada.
+- DNS: traduz nomes legíveis (google.com) em endereços IP.
+- IP: endereço de um dispositivo em rede.
+- Porta: identifica o serviço dentro de um IP (SSH usa porta 22, HTTP usa porta 80)
 
 ## História
 1983 - Richard Stallman - Criação do projeto GNU (GNU's not UNIX), com objetivo de ser um SO livre. O projeto começou a desenvolver todos os componentes necessários: compilador (GCC), editor de texto (Emacs), shell (Bash) e várias bibliotecas essenciais.
