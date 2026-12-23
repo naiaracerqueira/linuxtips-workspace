@@ -19,7 +19,7 @@
 | ls -h | "Human readable", formata tamanho |
 | ls -R | Recursivo, mostra tudo que tem dentro |
 | ls -d *diretorio* | Apenas o diretório |
-| cwd | Mostra path |
+| pwd | Mostra path |
 | cd | "Change directory" |
 | cd *dir* | Vai para diretório "dir" |
 | cd .. | Caminho relativo: volta um nível de diretório |

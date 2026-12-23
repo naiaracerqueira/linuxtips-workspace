@@ -41,7 +41,11 @@ Distribuições: Linux + bibliotecas + ferramentas em um instalador.
 
 ## Diretórios
 
+No Linux, tudo é arquivo. O disco rígido vai ser apresentado por um arquivo em /dev; a placa de rede também aparece como um arquivo; configurações do sistema são arquivos de texto.
+
 **Organização por níveis**
+
+No Linux, existe apenas uma raiz ("/"). Todos os discos, partições ou dispositivos são montados em algum ponto dentro dessa árvore. Essa estrutura segue o FHS.
 
 | Exemplo | Nível |
 | -- | -- |
@@ -54,18 +58,18 @@ Distribuições: Linux + bibliotecas + ferramentas em um instalador.
 | Diretórios | Obs |
 | -- | -- |
 | /	| Diretório raiz |
+| /root	| Diretório do usuário administrador do sistema (root) |
+| /home	| Diretório dos outros usuários |
 | /bin	| Binários: executáveis (verde) e link simbolicos / atalhos (azul claro) |
 | /boot	| Arquivos de inicialização do sistema |
 | /dev	| Dispositivos que podem ser de caractere (transferem informações) ou de bloco (armazenam informações) e diretório |
 | /etc	| "Editable text configuration": configurações do sistema |
-| /home	| Diretório dos outros usuários |
 | /lib	| Bibliotecas do sistema (*.so) |
 | /lib/modules | Módulos do kernel |
 | /media | Mídia removível, tipo USB, CD-ROM |
 | /mnt | Pontos de montagem temporários |
 | /opt | Instalações que não fazem parte da distribuição por default |
 | /proc | Processos e infos do kernel; diretórios numéricas se referem aos PIDs |
-| /root	| Diretório do usuário administrador do sistema (root) |
 | /run | Informações sobre processos em execução (runtime) |
 | /sbin | Binários que somente o root (s = super) pode usar |
 | /srv | Dados de serviços |
