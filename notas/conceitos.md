@@ -1,0 +1,28 @@
+# Conceitos
+
+- Kernel: comunicação entre o hardware e o software/sistema/programas, é a espinha dorsal: gerencia memória, processos, dispositivos, arquivos e rede.
+- Sistema operacional: conjunto que torna o computador utilizável. Kernel + ferramentas + bibliotecas essenciais + shell para interação. No caso do Linux, muitas dessas peças vêm do projeto GNU, por isso algumas pessoas chamam o sistema de GNU/Linux.
+- Distribuição (ou "distro"): sistema operacional completo, montado e mantido por uma comunidade ou empresa a partir do kernel Linux, com escolhas próprias sobre:
+    - Gerenciador de pacotes: apt no Debian e Ubuntu, dnf no Fedora, pacman no Arch
+    - Interface gráfica: GNOME, KDE Plasma, XFCE ou nenhuma, como é comum em servidores
+    - Programas pré-instalados e configurações padrão
+    - Ciclo de atualização: versões fixas (Debian, Ubuntu) ou atualização contínua (Arch)
+    - Suporte: comunitário ou comercial (como o do Red Hat Enterprise Linux)
+- Unix: família de sistemas operativos multitarefa e multiutilizador desenvolvida originalmente na década de 1960/1970
+- LTS: release de "long term support"
+- Outros nomes para terminal: linha de comando, cmd, console, prompt.
+- Shell: interpretador de comandos que recebe o que você digita, conversa com o kernel e retorna o resultado. Tipos de shell:
+    - Bash
+    - ZSH
+    - Ohmyzsh
+- SSH (Secure Shell): protocolo de rede criptográfico projetado para permitir acesso remoto seguro e execução de comandos em servidores através de redes não confiáveis. Criptografia de chave pública e privada.
+- Redes de computadores: um ou mais computadores conectados, ex: internet, na minha casa (wifi), etc.
+- DNS: traduz nomes legíveis das urls (google.com) em endereços IP (endereço real do servidor que está hospedando a página).
+- IP: endereço de um dispositivo em rede.
+- Porta: identifica o serviço dentro de um IP; como se fosse o número do apartamento.
+    - HTTP / Porta de um servidor web: 80
+    - SSH: 22
+- FHS: Filesystem Hierarchy Standard
+- Montar: disponibilizar para uso
+- PID: Process identification, id de cada processo em execução.
+- Máquina virtual: consome recursos da minha máquina; sem usar interface gráfica, consome menos.
