@@ -11,11 +11,13 @@
 - Unix: família de sistemas operativos multitarefa e multiutilizador desenvolvida originalmente na década de 1960/1970
 - LTS: release de "long term support"
 
+
 - O terminal é a janela, e o shell é o programa que roda dentro dela e interpreta seus comandos. Outros nomes para terminal: linha de comando, cmd, console, prompt. Exemplo de terminal: GNOME Terminal.
 - Shell: interpretador de comandos que recebe o que você digita, conversa com o kernel e retorna o resultado. Exemplos de shell:
     - Bash
     - ZSH
     - Ohmyzsh
+
 
 - SSH (Secure Shell): protocolo de rede criptográfico projetado para permitir acesso remoto seguro e execução de comandos em servidores através de redes não confiáveis. Criptografia de chave pública e privada.
 - Redes de computadores: um ou mais dispositivos conectados, ex: internet; dispositivos em um mesmo wifi; etc.
@@ -24,6 +26,7 @@
 - Porta: identifica o serviço dentro de um IP; como se fosse o número do apartamento.
     - HTTP / Porta de um servidor web: 80
     - SSH: 22
+
 
 - FHS: Filesystem Hierarchy Standard, que define a hierarquia padrão de diretórios que você encontra em praticamente todas as distribuições Linux.
 - Montar: disponibilizar para uso
