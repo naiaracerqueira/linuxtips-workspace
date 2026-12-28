@@ -30,6 +30,10 @@ Distribuições: Linux + bibliotecas + ferramentas em um instalador.
 - RedHat: enterprise, ambiente de produção corporativo
 - Amazon Linux: para AWS
 
+Interface gráfica:
+- GNOME
+- KDE
+
 ## Instalação
 
 - Ir no [ubuntu.com](https://ubuntu.com/)
