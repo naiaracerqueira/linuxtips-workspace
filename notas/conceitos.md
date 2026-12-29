@@ -3,13 +3,13 @@
 - Kernel: comunicação entre o hardware e o software/sistema/programas, é a espinha dorsal: gerencia memória, processos, dispositivos, arquivos e rede.
 - Sistema operacional: conjunto que torna o computador utilizável. Kernel + ferramentas + bibliotecas essenciais + shell para interação. No caso do Linux, muitas dessas peças vêm do projeto GNU, por isso algumas pessoas chamam o sistema de GNU/Linux.
 - Distribuição (ou "distro"): sistema operacional completo, montado e mantido por uma comunidade ou empresa a partir do kernel Linux, com escolhas próprias sobre:
-    - Gerenciador de pacotes: apt no Debian e Ubuntu, dnf no Fedora, pacman no Arch
-    - Interface gráfica: GNOME, KDE Plasma, XFCE ou nenhuma, como é comum em servidores
-    - Programas pré-instalados e configurações padrão
-    - Ciclo de atualização: versões fixas (Debian, Ubuntu) ou atualização contínua (Arch)
-    - Suporte: comunitário ou comercial (como o do Red Hat Enterprise Linux)
-- Unix: família de sistemas operativos multitarefa e multiutilizador desenvolvida originalmente na década de 1960/1970
-- LTS: release de "long term support"
+    - Gerenciador de pacotes: apt no Debian e Ubuntu, dnf no Fedora, pacman no Arch.
+    - Interface gráfica: GNOME, KDE Plasma, XFCE ou nenhuma, como é comum em servidores.
+    - Programas pré-instalados e configurações padrão.
+    - Ciclo de atualização: versões fixas (Debian, Ubuntu) ou atualização contínua (Arch).
+    - Suporte: comunitário ou comercial (como o do Red Hat Enterprise Linux).
+- Unix: família de sistemas operativos multitarefa e multiutilizador desenvolvida originalmente na década de 1960/1970.
+- LTS: release de "long term support".
 
 ---
 - O terminal é a janela, e o shell é o programa que roda dentro dela e interpreta seus comandos. Outros nomes para terminal: linha de comando, cmd, console, prompt. Exemplo de terminal: GNOME Terminal.
@@ -26,10 +26,12 @@
 - Porta: identifica o serviço dentro de um IP; como se fosse o número do apartamento.
     - HTTP / Porta de um servidor web: 80
     - SSH: 22
+- Rede NAT x Bridged: no bridged o roteador da sua rede entrega um IP para a VM como se ela fosse qualquer dispositivo (laptop, celular, servidor) da rede local.
 
 ---
+- Filesystem: "software" que organiza e controla como os arquivos são guardados na partição. Ex: EXT4 (padrão linux), XFS, VFAT, NTFS (Windows).
 - FHS: Filesystem Hierarchy Standard, que define a hierarquia padrão de diretórios que você encontra em praticamente todas as distribuições Linux.
-- Montar: disponibilizar para uso
+- Logical volume manager (LVM): para instalar o Linux você precisa dividir o disco/HD em partições, uma delas é a / (raiz). Sem LVM, uma partição tem tamanho fixo definido na instalação. O LVM é usado em servidores onde alguns diretórios crescem sem parar (como o /var).
+- Montar: disponibilizar para uso.
 - PID: Process identification, id de cada processo em execução.
 - Máquina virtual: consome recursos da minha máquina; sem usar interface gráfica, consome menos.
-- Logical volume manager (LVM): para instalar o Linux você precisa dividir o disco/HD em partições, uma delas é a / (raiz). Sem LVM, uma partição tem tamanho fixo definido na instalação. O LVM é usado em servidores onde alguns diretórios crescem sem parar (como o /var)
