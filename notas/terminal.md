@@ -104,6 +104,12 @@ lrwxrwxrwx  1 root root       22 Oct 24 03:46  zoom -> /opt/zoom/ZoomLauncher
 | echo $HOME | Exibe frase ou valor de variável na tela |
 | echo 'frase' > arquivo.txt | Sobrescreve tudo no arquivo pela frase |
 | echo 'frase' >> arquivo.txt | Acrescenta frase na última linha do arquivo |
+| dd if=/dev/zero of=*arquivo_a_ser_criado* bs=10M count=10 | Cria um arquivo com 10 blocos de 10M cada, totalizando 100M |
+
+- if=/dev/zero (input file): a origem, um arquivo especial que fornece zeros sem fim.
+- of=giropops (output file): o arquivo a ser criado.
+- bs=10M (block size): o tamanho de cada bloco.
+- count=10: quantos blocos copiar.
 
 `mkdir -p projeto-devops/{app/{src,config},infra/{terraform,ansible},logs,docs}` cria a estrutura completa:
 

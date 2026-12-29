@@ -45,3 +45,8 @@
 - Montar: disponibilizar para uso.
 - PID: Process identification, id de cada processo em execução.
 - Máquina virtual: consome recursos da minha máquina; sem usar interface gráfica, consome menos.
+
+---
+- Link simbólico: como se fosse um atalho. Um arquivo *b* que é uma referência, um link, para um arquivo *a*. Se apaga o link simbólico, nada acontece com o original; se apaga o original, o link para de funcionar; se modifica o atalho, altera o original.
+- Hard link: é o mesmo arquivo, com outra referência. Se o arquivo *a* está ocupando o inode 200, o arquivo *b* aponta para o mesmo inode.
+- Inode: divisão lógica do disco, com bloquinhos (os inodes). É possivel lotar o disco, mesmo quando ainda existe espaço livre (em gigas).

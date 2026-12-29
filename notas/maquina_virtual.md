@@ -43,9 +43,18 @@ Tipos:
 Se criada como tipo Bridge, a VM pode ser um device como qualquer outro numa rede, ou seja, mais um aparelho ligado ao roteador.
 
 ## Acesso via SSH
-O SSH serve para usar o terminal de um computador estando em outro.
-Servidores de verdade ficam longe, num datacenter ou na nuvem, sem tela nem teclado. O SSH é a forma usual de administrá-los.
-Além disso, é mais confortável: no terminal do host, dá para copiar e colar, rolar a tela e redimensionar a janela.
+O SSH serve para usar o terminal de um computador estando em outro:
+- Servidores de verdade ficam longe, num datacenter ou na nuvem, sem tela nem teclado. O SSH é a forma usual de administrá-los.
+- Além disso, é mais confortável: no terminal do host, dá para copiar e colar, rolar a tela e redimensionar a janela.
+Para não ter que ficar digitando o ip no ssh, podemos criar apelidos para a VM:
+```
+$ nano .ssh/config
+
+Host vm
+    HostName <ip>
+    User <username>
+    IdentityFile <path_para_chave_ssh>
+```
 
 ## Comandos
 | Comando | Obs |
@@ -54,3 +63,14 @@ Além disso, é mais confortável: no terminal do host, dá para copiar e colar,
 | ip route | Mostra as rotas; a linha *default* indica a saída para outras redes |
 | ping 8.8.8.8	| Testa se a máquina alcança a internet |
 | ping -c 4 google.com | Para enviar só 4 pacotes |
+| ssh *usuário*@*ip* | Acessar via SSH |
+| df -h | Verifica espaço usado e livre nos sistemas de arquivos montados. `df` vem de disk free, e o `-h` de human-readable |
+| sudo lvextend -l +100%FREE /dev/ubuntu-vg/ubuntu-lv | Aumenta a fatia (volume lógico) com todo o espaço livre do grupo |
+| sudo resize2fs /dev/mapper/ubuntu--vg-ubuntu--lv | Faz o sistema de arquivos ocupar a fatia aumentada |
+| scp *arquivo* *máquina_virtual*:*path_de_destino* | Faz uma cópia de um arquivo para a VM |
+| scp *máquina_virtual*:*path_de_origem/arquivo* . | Faz uma cópia de um arquivo na VM para o diretório atual |
+| scp -r *diretório* *máquina_virtual*:*path_de_destino* | Faz uma cópia de um diretório para a VM |
+| rsync -avz --progress *diretório* *máquina_virtual*:*path_de_destino* | Copia apenas o que mudou, não tudo novamente. `z` compacta |
+| rsync -avz --progress --delete *diretório* *máquina_virtual*:*path_de_destino* | Deleta tudo do diretório |
+| ln -s *destino* *nome_do_atalho* | Cria um link simbólico |
+| ln *destino* *nome_do_atalho* | Cria um hard link |
