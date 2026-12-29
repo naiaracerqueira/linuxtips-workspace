@@ -41,6 +41,7 @@
 | unalias *apelido* | Remove o apelido X de um comando |
 | free -m | Mostra memória do computador em megas (ou -g em gigas) |
 | *comando* --help | Documentação |
+| man *comando* | Manual |
 | history n | Histórico de comandos em ordem, que estão armazenados em ~/.bash_history. O número de comandos (n) é opcional |
 
 O comando `ls -lha` retorna:
