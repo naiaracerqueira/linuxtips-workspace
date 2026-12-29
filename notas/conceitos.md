@@ -10,6 +10,16 @@
     - Suporte: comunitário ou comercial (como o do Red Hat Enterprise Linux).
 - Unix: família de sistemas operativos multitarefa e multiutilizador desenvolvida originalmente na década de 1960/1970.
 - LTS: release de "long term support".
+- Arquitetura do processador: é o "idioma" que o processador entende: o conjunto de instruções que ele sabe executar, como somar, copiar um dado ou pular para outra parte do programa. Quando um programa é compilado, ele é traduzido para um desses idiomas. Por isso um programa feito para x86 não roda diretamente num processador ARM, e vice-versa. A principal diferença está no estilo das instruções:
+    - x86 segue a linha CISC (conjunto complexo): tem muitas instruções, de tamanhos variados, e algumas fazem várias coisas de uma vez, como buscar um número na memória e já somá-lo.
+    - ARM segue a linha RISC (conjunto reduzido): as instruções são mais simples e padronizadas. Para somar um número que está na memória, primeiro se carrega o valor e depois se soma.
+
+| | x86-64 | ARM64 |
+|---|---|---|
+| Quem faz chips | Principalmente Intel e AMD | Apple, Qualcomm e muitos outros, sob licença da Arm |
+| Onde domina | PCs e boa parte dos servidores | Celulares e tablets |
+| Ponto forte | Compatibilidade com programas existentes | Eficiência de energia |
+
 
 ---
 - O terminal é a janela, e o shell é o programa que roda dentro dela e interpreta seus comandos. Outros nomes para terminal: linha de comando, cmd, console, prompt. Exemplo de terminal: GNOME Terminal.

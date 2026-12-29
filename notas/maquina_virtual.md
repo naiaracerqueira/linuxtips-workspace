@@ -39,4 +39,18 @@ Tipos:
       Hardware do seu PC
 ```
 
+## Rede
+Se criada como tipo Bridge, a VM pode ser um device como qualquer outro numa rede, ou seja, mais um aparelho ligado ao roteador.
+
 ## Acesso via SSH
+O SSH serve para usar o terminal de um computador estando em outro.
+Servidores de verdade ficam longe, num datacenter ou na nuvem, sem tela nem teclado. O SSH é a forma usual de administrá-los.
+Além disso, é mais confortável: no terminal do host, dá para copiar e colar, rolar a tela e redimensionar a janela.
+
+## Comandos
+| Comando | Obs |
+| -- | -- |
+| ip a	| Mostra as interfaces de rede e seus IPs |
+| ip route | Mostra as rotas; a linha *default* indica a saída para outras redes |
+| ping 8.8.8.8	| Testa se a máquina alcança a internet |
+| ping -c 4 google.com | Para enviar só 4 pacotes |
