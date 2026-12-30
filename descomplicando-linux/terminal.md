@@ -250,20 +250,3 @@ sudo cp /etc/ssh/sshd_config.bak /etc/ssh/sshd_config
 | vim .vimrc | Configurações, personalizações |
 | :%s/192\.168\.1\.100/192.168.1.200/g | Substitui o valor '192.168.1.100' pelo '192.168.1.200' |
 
-## Administração de usuários
-
-Cria usuário e grupo, e adiciona usuário a grupo
-```bash
-sudo adduser estudante
-sudo addgroup devops
-sudo usermod -aG devops estudante
-id estudante
-```
-
-Cria diretório de projeto, arquivo de configuração e altera proprietário
-```bash
-mkdir /opt/projeto
-touch /opt/projeto/config.yml
-chmod 750 /opt/projeto
-chown -R estudante:devops /opt/projeto
-```
