@@ -97,10 +97,7 @@ lrwxrwxrwx  1 root root       22 Oct 24 03:46  zoom -> /opt/zoom/ZoomLauncher
 | find *diretorio* -mtime *{+,-}dias* | Encontra aquivos modificados a X dias (exemplo, +20, para mais de 20 dias) |
 | find *diretorio* -iname *nome* -delete | Encontra aquivo com nome ignorando o case sensitive e o remove |
 | find *diretorio* -name *nome* -exec ls -lha | Encontra aquivo e executa o ls -lha |
-| cat | Visualizar conteúdo do arquivo |
-| nano / vim | Abre conteúdo do arquivo |
 | source | Aplica as alterações do bashrc ou de qualquer arquivo com comandos do shell |
-| head / tail | Lê 10 primeiras / últimas linhas do arquivo |
 | echo $HOME | Exibe frase ou valor de variável na tela |
 | echo 'frase' > arquivo.txt | Sobrescreve tudo no arquivo pela frase |
 | echo 'frase' >> arquivo.txt | Acrescenta frase na última linha do arquivo |
@@ -160,6 +157,57 @@ projeto-devops/
 | ctrl+u | Apaga tudo do início da linha até o cursor |
 | ctrl+y | Traz o texto apagado de volta |
 
+
+## Manipulação de texto
+| Ferramenta | Obs |
+| -- | -- |
+| wc | É um programa pequeno, que tem a tarefa de contar o que há em um texto |
+| cat | Mostra o conteúdo de arquivos no terminal, sem abrir nada para alterar |
+| more | Mostra o conteúdo de arquivos no terminal, faz paginação |
+| less | Mostra o conteúdo de arquivos no terminal, faz paginação, permite o uso da seta para cima e para baixo e buscas com o / |
+| head | Mostra as primeiras linhas do arquivo |
+| tail | Mostra as últimas linhas do arquivo |
+| diff | Mostra a diferença entre arquivos |
+| vi | Editor clássico do Unix |
+| vim | **V**i **IM**proved é uma versão melhorada do vi |
+| nano | É outro editor, mais simples e sem modos: você abre e já sai digitando |
+
+| Comando | Obs |
+| -- | -- |
+| echo "bom dia mundo" \| wc -w | Conta quantas palavras tem na frase |
+| wc -l *arquivo* | Visualizar quantas linhas tem o arquivo |
+| wc -w *arquivo* | Visualizar quantas palavras tem o arquivo |
+| wc -m *arquivo* | Visualizar quantos caracteres tem o arquivo |
+| wc -c *arquivo* | Visualizar quantos bytes (se tem acento, faz diferença nos caracteres) tem o arquivo |
+| cat *arquivo* | Visualizar o conteúdo do arquivo |
+| cat *arquivo1* *arquivo2* | Visualizar o conteúdo dos arquivos concatenados |
+| cat -n *arquivo* | Numera as linhas |
+| cat > *arquivo* | Cria/Substitui ao arquivo com o texto que você digitar depois |
+| cat >> *arquivo* | Adiciona ao arquivo o texto que você digitar depois |
+| more *arquivo* | Visualizar o conteúdo do arquivo paginado |
+| less *arquivo* | Visualizar o conteúdo do arquivo paginado |
+| tail *arquivo* | Mostra as ultimas 10 linhas do arquivo |
+| tail -n 50 *arquivo* | Mostra as ultimas 50 linhas do arquivo |
+| tail -f *arquivo* | Com -f (follow), ele continua aberto e exibe as linhas novas assim que são escritas |
+| diff *arquivo1* *arquivo2* | Mostra a diferença entre os dois arquivos |
+| diff -u *arquivo1* *arquivo2* | Mostra as diferenças no formato unificado, com linhas de contexto |
+
+### Vim
+| Comando | Modo |
+| -- | -- |
+| ESC | Modo de comandos |
+| i | Inserção |
+| yy | Copia a frase inteira |
+| y2y | Copia duas frases |
+| yw | Copia a palavra, de onde está o cursor até o fim dela |
+| dd | Remove (recorta, pois a ultima fica salva na) a linha |
+| d3w | Remove 3 palavras |
+| p | Cola (Paste) na linha de baixo do cursor |
+| o | Entra no modo de inserção na linha de baixo |
+| O | Entra no modo de inserção na linha de cima (shift+o ou O) |
+| A | Entra no modo de inserção no final da linha (shift+a ou A) |
+| v | Visual, andar com o cursor seleciona os caracteres. É possível copiar partes específicas do texto (y) |
+| V | Visual line, andar com o cursor seleciona as linhas. É possível copiar partes específicas do texto (y) |
 
 ## Administração de usuários
 
