@@ -57,6 +57,15 @@ Host vm
     IdentityFile <path_para_chave_ssh>
 ```
 
+Assim, para se conectar à VM:
+```bash
+ssh vm
+```
+
+Também é possível se conectar via SSH pelo VS Code também: instalar a extensão **REMOTE - SSH**, dar ctrl+shit+p, digitar 'remote - ssh', 'connect to host'.
+Ele vai abrir uma nova janela do VS Code conectada à VM.
+
+
 ## Comandos
 | Comando | Obs |
 | -- | -- |

@@ -184,6 +184,7 @@ sudo cp /etc/ssh/sshd_config.bak /etc/ssh/sshd_config
 | vim | **V**i **IM**proved é uma versão melhorada do vi |
 | nano | É outro editor, mais simples e sem modos: você abre e já sai digitando |
 
+Os comandos:
 | Comando | Obs |
 | -- | -- |
 | echo "bom dia mundo" \| wc -w | Conta quantas palavras tem na frase |
@@ -203,6 +204,22 @@ sudo cp /etc/ssh/sshd_config.bak /etc/ssh/sshd_config
 | tail -f *arquivo* | Com -f (follow), ele continua aberto e exibe as linhas novas assim que são escritas |
 | diff *arquivo1* *arquivo2* | Mostra a diferença entre os dois arquivos |
 | diff -u *arquivo1* *arquivo2* | Mostra as diferenças no formato unificado, com linhas de contexto |
+
+Comandos regex
+| Comando | Obs |
+| -- | -- |
+| grep *palavra* auth.log | Busca a palavra no arquivo auth.log |
+| zgrep "*palavra*" auth.log | Busca a palavra no arquivo auth.log |
+| grep -E '[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+' auth.log | Ativa expressões regulares |
+| egrep '[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+' auth.log | Ativa expressões regulares |
+| grep -v '[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+' auth.log | Mostra as linhas que não contêm o padrão |
+| sed 's/gato/cachorro/g' arquivo.txt | Edita texto sem abrir um editor: lê linha por linha, aplica o comando e mostra o resultado |
+| sed -i 's/gato/cachorro/g' arquivo.txt | Com o -i, salva o resultado. Com -i.bak salva o backup antes de aplicar |
+
+- s: substituir
+- gato: o que procurar
+- cachorro: o que colocar no lugar
+- g: todas as ocorrências da linha (sem ele, só a primeira)
 
 ### Vim
 | Comando | Modo |
