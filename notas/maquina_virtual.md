@@ -47,9 +47,10 @@ O SSH serve para usar o terminal de um computador estando em outro:
 - Servidores de verdade ficam longe, num datacenter ou na nuvem, sem tela nem teclado. O SSH é a forma usual de administrá-los.
 - Além disso, é mais confortável: no terminal do host, dá para copiar e colar, rolar a tela e redimensionar a janela.
 Para não ter que ficar digitando o ip no ssh, podemos criar apelidos para a VM:
+```bash
+nano .ssh/config
 ```
-$ nano .ssh/config
-
+```text
 Host vm
     HostName <ip>
     User <username>

@@ -1,9 +1,10 @@
 # Terminal
 
 1. [Comandos](#comandos)
-2. [Manipulação de arquivos](#manipulação-de-arquivos)
-3. [Atalhos](#atalhos)
-4. [Administração de usuários](#administração-de-usuários)
+2. [Atalhos](#atalhos)
+3. [Manipulação de arquivos](#manipulação-de-arquivos)
+4. [Manipulação de Texto](#manipulação-de-texto)
+5. [Administração de usuários](#administração-de-usuários)
 
 ## Comandos
 
@@ -45,7 +46,7 @@
 | history *n* | Histórico de comandos em ordem, que estão armazenados em ~/.bash_history. O número de comandos (n) é opcional |
 
 O comando `ls -lha` retorna:
-```
+```bash
 drwxr-xr-x   4 root root 4.0K Apr  2 14:44 boot
 ```
 - d → significa que é um diretório
@@ -63,7 +64,7 @@ drwxr-xr-x   4 root root 4.0K Apr  2 14:44 boot
 - boot → nome do diretório ou arquivo
 
 Ou
-```
+```bash
 lrwxrwxrwx  1 root root       22 Oct 24 03:46  zoom -> /opt/zoom/ZoomLauncher
 ```
 - l → significa que é um link simbólico
@@ -71,6 +72,20 @@ lrwxrwxrwx  1 root root       22 Oct 24 03:46  zoom -> /opt/zoom/ZoomLauncher
 - rwx → permissões do grupo do dono do arquivo: read, write, execute
 - rwx → permissões dos outros: read, write, execute
 - zoom -> /opt/zoom/ZoomLauncher → é o link simbólico que aponta para o opt/zoom/
+
+## Atalhos
+
+| Atalho | Obs |
+| -- | -- |
+| ctrl+l | Apaga os comandos |
+| ctrl+r | Busca no histórico de comandos |
+| ctrl+w | Remove ultimo bloco de comando de um comando já digitado |
+| ctrl+d | Fecha o terminal |
+| ctrl+a | Vai para início do comando |
+| ctrl+e | Vai para final do comando |
+| ctrl+c | Para comando que está rodando |
+| ctrl+u | Apaga tudo do início da linha até o cursor |
+| ctrl+y | Traz o texto apagado de volta |
 
 ## Manipulação de arquivos
 
@@ -143,22 +158,14 @@ projeto-devops/
 | gzip | Compacta projetos |
 | gzip -d | Descompata projetos |
 
-## Atalhos
-
-| Atalho | Obs |
-| -- | -- |
-| ctrl+l | Apaga os comandos |
-| ctrl+r | Busca no histórico de comandos |
-| ctrl+w | Remove ultimo bloco de comando de um comando já digitado |
-| ctrl+d | Fecha o terminal |
-| ctrl+a | Vai para início do comando |
-| ctrl+e | Vai para final do comando |
-| ctrl+c | Para comando que está rodando |
-| ctrl+u | Apaga tudo do início da linha até o cursor |
-| ctrl+y | Traz o texto apagado de volta |
-
 
 ## Manipulação de texto
+Obs: nunca editar um arquivo de configuração sem antes fazer um backup.
+```bash
+sudo cp /etc/ssh/sshd_config /etc/ssh/sshd_config.bak
+sudo vim /etc/ssh/sshd_config
+```
+
 | Ferramenta | Obs |
 | -- | -- |
 | wc | É um programa pequeno, que tem a tarefa de contar o que há em um texto |
@@ -208,21 +215,32 @@ projeto-devops/
 | A | Entra no modo de inserção no final da linha (shift+a ou A) |
 | v | Visual, andar com o cursor seleciona os caracteres. É possível copiar partes específicas do texto (y) |
 | V | Visual line, andar com o cursor seleciona as linhas. É possível copiar partes específicas do texto (y) |
+| u | Undo, desfazer |
+| crtl+r | Redo, refaz depois de desfazer |
+| :47 | Vai para a linha 47 |
+| :w | Salva o arquivo |
+| :w *arquivo.txt* | Salva o arquivo com o nome x |
+| :q | Sai do Vim |
+| :q! | Sai do Vim sem salvar |
+| :split *arquivo2.txt* | Abre outro arquivo em paralelo, ctrl+ww para navegar entre eles |
+| :e *arquivo2.txt* | Abre outro arquivo |
+| :o *arquivo2.txt* | Adiciona o conteúdo de outro arquivo no atual |
+| vim .vimrc | Configurações, personalizações |
 
 ## Administração de usuários
 
 Cria usuário e grupo, e adiciona usuário a grupo
-```
-$ sudo adduser estudante
-$ sudo addgroup devops
-$ sudo usermod -aG devops estudante
-$ id estudante
+```bash
+sudo adduser estudante
+sudo addgroup devops
+sudo usermod -aG devops estudante
+id estudante
 ```
 
 Cria diretório de projeto, arquivo de configuração e altera proprietário
-```
-$ mkdir /opt/projeto
-$ touch /opt/projeto/config.yml
-$ chmod 750 /opt/projeto
-$ chown -R estudante:devops /opt/projeto
+```bash
+mkdir /opt/projeto
+touch /opt/projeto/config.yml
+chmod 750 /opt/projeto
+chown -R estudante:devops /opt/projeto
 ```
