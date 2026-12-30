@@ -166,6 +166,11 @@ sudo cp /etc/ssh/sshd_config /etc/ssh/sshd_config.bak
 sudo vim /etc/ssh/sshd_config
 ```
 
+Se algo der errado, dá para restaurar o original:
+```bash
+sudo cp /etc/ssh/sshd_config.bak /etc/ssh/sshd_config
+```
+
 | Ferramenta | Obs |
 | -- | -- |
 | wc | É um programa pequeno, que tem a tarefa de contar o que há em um texto |
