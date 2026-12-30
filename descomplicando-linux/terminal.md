@@ -248,6 +248,7 @@ sudo cp /etc/ssh/sshd_config.bak /etc/ssh/sshd_config
 | :e *arquivo2.txt* | Abre outro arquivo |
 | :o *arquivo2.txt* | Adiciona o conteúdo de outro arquivo no atual |
 | vim .vimrc | Configurações, personalizações |
+| :%s/192\.168\.1\.100/192.168.1.200/g | Substitui o valor '192.168.1.100' pelo '192.168.1.200' |
 
 ## Administração de usuários
 

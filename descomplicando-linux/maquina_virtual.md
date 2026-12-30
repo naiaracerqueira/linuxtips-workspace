@@ -41,6 +41,7 @@ Tipos:
 
 ## Rede
 Se criada como tipo Bridge, a VM pode ser um device como qualquer outro numa rede, ou seja, mais um aparelho ligado ao roteador.
+Para validar se a VM está realmente com acesso à internet, basta digitar `ping 8.8.8.8`
 
 ## Acesso via SSH
 O SSH serve para usar o terminal de um computador estando em outro:
