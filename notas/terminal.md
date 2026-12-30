@@ -3,7 +3,7 @@
 1. [Comandos](#comandos)
 2. [Atalhos](#atalhos)
 3. [Manipulação de arquivos](#manipulação-de-arquivos)
-4. [Manipulação de Texto](#manipulação-de-texto)
+4. [Manipulação de texto](#manipulação-de-texto)
 5. [Administração de usuários](#administração-de-usuários)
 
 ## Comandos
@@ -184,7 +184,7 @@ sudo cp /etc/ssh/sshd_config.bak /etc/ssh/sshd_config
 | vim | **V**i **IM**proved é uma versão melhorada do vi |
 | nano | É outro editor, mais simples e sem modos: você abre e já sai digitando |
 
-Os comandos:
+### Comandos
 | Comando | Obs |
 | -- | -- |
 | echo "bom dia mundo" \| wc -w | Conta quantas palavras tem na frase |
@@ -205,7 +205,7 @@ Os comandos:
 | diff *arquivo1* *arquivo2* | Mostra a diferença entre os dois arquivos |
 | diff -u *arquivo1* *arquivo2* | Mostra as diferenças no formato unificado, com linhas de contexto |
 
-Comandos regex
+### Regex
 | Comando | Obs |
 | -- | -- |
 | grep *palavra* auth.log | Busca a palavra no arquivo auth.log |
