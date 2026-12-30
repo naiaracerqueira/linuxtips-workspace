@@ -137,7 +137,7 @@ projeto-devops/
 └── docs/
 ```
 
-**Empacotar e compactar**
+### Empacotar e compactar
 
 - Empacotar: juntar vários arquivos e diretórios em um único arquivo, o tamanho se mantém
 - Compactar: colocar no pacote e comprimir, para ocupar menos espaço em disco
