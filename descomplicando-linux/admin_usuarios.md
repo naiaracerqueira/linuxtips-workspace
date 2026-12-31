@@ -5,6 +5,7 @@
 3. [Gerenciar contas](#gerenciar-contas)
 4. [Sudo](#sudo)
 5. [Permissões](#permissões)
+6. [Permissões especiais](#permissões-especiais)
 
 No Linux, as permissões são atreladas ao usuário. São três tipos de usuário:
 - root
@@ -104,6 +105,25 @@ sudo cat /etc/group | grep sudo    # valida alteração
 ```
 
 ## Permissões
+O comando `umask` mostra a máscara que define quais permissões são **retiradas** dos arquivos e diretórios novos. Podemos alterá-la, por exemplo, com `umask 0022`.
+
+Como funciona?
+
+Permissão base:
+- arquivo comum: 0666
+- diretório: 0777
+
+Com umask 0002:
+- arquivo: 0666 - 0002 = 0664 (rw-rw-r--)
+- diretório: 0777 - 0002 = 0775 (rwxrwxr-x)
+
+Com umask 0022:
+- arquivo: 0666 - 0022 = 0644 (rw-r--r--)
+- diretório: 0777 - 0022 = 0755 (rwxr-xr-x)
+
+A mudança feita com umask 0022 vale só para aquele shell e para o que for criado a partir dali. Arquivos já existentes não mudam. Para definir permanentemente um novo valor de máscara `sudo vim /etc/login.defs` ou no `sudo vim ~/.bashrc`.
+
+
 O comando `ls -lha` retorna as permissões em modo simbólico (r, w ou x)
 ```bash
 -rw-r--r--
@@ -191,3 +211,52 @@ touch /opt/projeto/config.yml
 chmod 750 /opt/projeto
 chown -R estudante:devops /opt/projeto
 ```
+
+## Permissões especiais
+- SUID: Set User ID, só funciona para executáveis. Com o SUID, o programa roda com os privilégios do usuário dono do arquivo, e não de quem o executou. O valor dele no octal é 4 e a letra é 's'.
+Exemplo:
+```bash
+ls -lha /etc/passwd
+-rw-r--r-- 1 root root 1.9K May 14 08:13 /etc/passwd
+
+whereis passwd
+passwd: /usr/bin/passwd /etc/passwd /usr/share/man/man5/passwd.5.gz[...]usr/share/man/man1/passwd.1ssl.gz
+
+ls -lha /usr/bin/passwd
+-rwsr-xr-x 1 root root 140K Sep  6  2025 /usr/bin/passwd
+```
+
+- SGID: Set Group ID. O valor dele no octal é 2 e a letra é 's'.
+  - Em arquivos executáveis: o programa roda com os privilégios do grupo dono do arquivo.
+  - Em diretórios: arquivos e pastas criados dentro dele herdam o grupo do diretório.
+
+Exemplo:
+```bash
+mkdir projeto
+chmod 2775 projeto
+
+ls -ld projeto
+drwxrwsr-x 2 naiara naiara 4096 Dec 31 13:51 projeto
+```
+
+- Sticky bit: usado em diretórios. O valor dele no octal é 1 e a letra é 't'. Um arquivo dentro do diretório só pode ser deletado ou renomeado pelo dono do arquivo, pelo dono do diretório ou pelo root, mesmo com permissão 777.
+
+Exemplo:
+```bash
+ls -ld /tmp
+drwxrwxrwt 16 root root 340 Dec 30 09:11 /tmp
+
+mkdir teste
+chmod 1777 teste
+
+ls -ld teste
+drwxrwxrwt 2 naiara naiara 4096 Dec 30 09:59 teste
+```
+
+Em resumo (diretórios):
+| Comando | Resultado |
+| -- | -- |
+| chmod 1775 | d rwx rwx r-t (sticky) |
+| chmod 2775 | d rwx rws r-x (SGID) |
+| chmod 3775 | d rwx rws r-t (SGID e sticky) |
+| chmod 7775 | d rws rws r-t (SUID, SGID e sticky) |
