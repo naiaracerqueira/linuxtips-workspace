@@ -1,5 +1,10 @@
 # Máquina Virtual
 
+1. [Hypervisor](#hypervisor)
+2. [Rede](#rede)
+3. [Acesso via SSH](#acesso-via-ssh)
+4. [Comandos](#comandos)
+
 Quando você cria uma máquina virtual dentro do computador físico, ela tem recursos virtuais e consome recursos da sua máquina real:
 - CPU/processador: executa as instruções dos programas
 - memória RAM: espaço de trabalho temporário, onde ficam os programas abertos e os dados em uso

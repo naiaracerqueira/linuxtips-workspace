@@ -4,7 +4,6 @@
 2. [Atalhos](#atalhos)
 3. [Manipulação de arquivos](#manipulação-de-arquivos)
 4. [Manipulação de texto](#manipulação-de-texto)
-5. [Administração de usuários](#administração-de-usuários)
 
 ## Comandos
 
