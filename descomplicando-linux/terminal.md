@@ -40,6 +40,7 @@
 | alias *apelido*='*comando*' | Dá um apelido X para um comando na sessão atual. Ex: alias ll='ls -lha' |
 | unalias *apelido* | Remove o apelido X de um comando |
 | free -m | Mostra memória do computador em megas (ou -g em gigas) |
+| whereis *apt* | Mostra os paths importantes do *apt* |
 | *comando* --help | Documentação |
 | man *comando* | Manual |
 | history *n* | Histórico de comandos em ordem, que estão armazenados em ~/.bash_history. O número de comandos (n) é opcional |
@@ -48,12 +49,7 @@ O comando `ls -lha` retorna:
 ```bash
 drwxr-xr-x   4 root root 4.0K Apr  2 14:44 boot
 ```
-- d → significa que é um diretório
-    - \- → arquivos de texto
-    - l → link simbólico
-    - b → dispositivo de bloco
-    - c → dispositivo de caractere
-    - s → socket
+- d → tipo do arquivo, 'd' significa que é um diretório
 - rwxr-xr-x → permissões
 - 4 → nível naquele arquivo ou diretório, arquivo = 1
 - root → usuário dono do arquivo
