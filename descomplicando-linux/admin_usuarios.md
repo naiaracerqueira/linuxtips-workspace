@@ -124,7 +124,6 @@ O comando `ls -lha` retorna as permissões em modo simbólico (r, w ou x)
     - rw- → apenas ler e escrever, não executar
     - rwx → read, write, execute
 - terceiro bloco: permissões dos outros
-```
 
 Cada letra possui um valor:
 - r → 4
