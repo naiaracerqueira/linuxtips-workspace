@@ -256,7 +256,30 @@ drwxrwxrwt 2 naiara naiara 4096 Dec 30 09:59 teste
 Em resumo (diretórios):
 | Comando | Resultado |
 | -- | -- |
-| chmod 1775 | d rwx rwx r-t (sticky) |
+| chmod 4775 | d rws rwx r-x (SUID) |
 | chmod 2775 | d rwx rws r-x (SGID) |
+| chmod 1775 | d rwx rwx r-t (sticky) |
 | chmod 3775 | d rwx rws r-t (SGID e sticky) |
 | chmod 7775 | d rws rws r-t (SUID, SGID e sticky) |
+
+## Permissões com ACL
+Uma ACL (Access Control List, lista de controle de acesso) permite dar permissões a usuários e grupos específicos, além do trio dono, grupo e outros.
+
+Para visualizar as informações:
+```bash
+getfacl strigus
+# file: strigus
+# owner: naiara
+# group: naiara
+user::rw-
+group::rw-
+other::rw-
+```
+
+| Comando | O que faz |
+|---|---|
+| setfacl -m u:estudante:rw arquivo | Dá rw ao usuário estudante |
+| setfacl -m g:devops:r arquivo | Dá leitura ao grupo devops |
+| setfacl -x u:estudante arquivo | Remove a regra do estudante |
+| setfacl -b arquivo | Remove todas as ACLs extras |
+| getfacl arquivo | Mostra as permissões |
