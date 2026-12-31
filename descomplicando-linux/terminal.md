@@ -63,16 +63,6 @@ drwxr-xr-x   4 root root 4.0K Apr  2 14:44 boot
 - Apr  2 14:44 → data de criação
 - boot → nome do diretório ou arquivo
 
-Ou
-```bash
-lrwxrwxrwx  1 root root       22 Oct 24 03:46  zoom -> /opt/zoom/ZoomLauncher
-```
-- l → significa que é um link simbólico
-- rwx → permissões do dono do arquivo: read, write, execute
-- rwx → permissões do grupo do dono do arquivo: read, write, execute
-- rwx → permissões dos outros: read, write, execute
-- zoom -> /opt/zoom/ZoomLauncher → é o link simbólico que aponta para o opt/zoom/
-
 ## Atalhos
 
 | Atalho | Obs |
