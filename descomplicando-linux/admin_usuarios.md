@@ -152,6 +152,37 @@ lrwxrwxrwx  1 root root       22 Oct 24 03:46  zoom -> /opt/zoom/ZoomLauncher
 - rwx → permissões dos outros: read, write, execute
 - zoom -> /opt/zoom/ZoomLauncher → é o link simbólico que aponta para o opt/zoom/
 
+Para alterar as permissões, usar o comando `chmod`
+    - u: dono do arquivo
+    - g: grupo dono do arquivo
+    - o: outros
+    - a: all
+    operações:
+    - \+ adiciona permissão
+    - \- remove permissão
+    - = deixa igual ao pedido
+
+| Comando | Obs |
+| -- | -- |
+| chmod o+w <arquivo> | Adiciona escrita aos 'outros' |
+| chmod a=rwx <arquivo> | Adiciona todas as permissões (rwx) a todos |
+| chmod a-x <arquivo> | Remove execução para todos |
+| chmod ug=rw <arquivo> | Adiciona leitura e escrita ao usuário e grupo |
+| chmod 750 <diretorio> | Adiciona as permissões: rwx, r-x, --- ao diretório |
+| chmod -R 750 <diretorio> | Adiciona as permissões: rwx, r-x, --- ao diretório e tudo dentro dele |
+
+Para mudar o dono do arquivo/diretório: `chwon`
+| Comando | Obs |
+| -- | -- |
+| sudo chown estudante <diretorio> | Altera o dono para estudante |
+| sudo chown -R estudante:devops <diretorio> | Altera os donos para estudante e grupo devops de forma recursiva |
+| sudo chown -R :devops <diretorio> | Altera o grupo para devops de forma recursiva |
+
+Para mudar apenas o grupo dono do arquivo/diretório: `chgrp`
+| Comando | Obs |
+| -- | -- |
+| chgrp devops <diretorio> | Altera o dono para devops |
+
 
 Cria diretório de projeto, arquivo de configuração e altera proprietário.
 ```bash

@@ -46,17 +46,20 @@
 | history *n* | Histórico de comandos em ordem, que estão armazenados em ~/.bash_history. O número de comandos (n) é opcional |
 
 O comando `ls -lha` retorna:
-```bash
-drwxr-xr-x   4 root root 4.0K Apr  2 14:44 boot
 ```
-- d → tipo do arquivo, 'd' significa que é um diretório
-- rwxr-xr-x → permissões
-- 4 → nível naquele arquivo ou diretório, arquivo = 1
-- root → usuário dono do arquivo
-- root → grupo dono do arquivo
-- 4.0K → tamanho do arquivo diretório, originalmente em bytes (-h transforma)
-- Apr  2 14:44 → data de criação
-- boot → nome do diretório ou arquivo
+-  rw-  r--  r--   1   root  root  221  Feb 16 10:30  /etc/hosts
+│  │    │    │     │    │     │     │    │              │
+│  │    │    │     │    │     │     │    │              └─ Nome do arquivo
+│  │    │    │     │    │     │     │    └─ Data de modificação
+│  │    │    │     │    │     │     └─ Tamanho (bytes)
+│  │    │    │     │    │     └─ Grupo dono
+│  │    │    │     │    └─ Usuário dono
+│  │    │    │     └─ Número de hard links
+│  │    │    └─ Permissões de OUTROS (o)
+│  │    └─ Permissões do GRUPO (g)
+│  └─ Permissões do DONO (u = user)
+└─ Tipo (- = arquivo, d = diretório, l = link simbólico)
+```
 
 ## Atalhos
 
