@@ -1,7 +1,20 @@
 # Pacotes e SystemD
 
-1. [Gerenciador de pacotes](#gerenciador-de-pacotes)
-2. [Systemd](#systemd)
+1. [Systemd](#systemd)
+2. [Gerenciador de pacotes](#gerenciador-de-pacotes)
+3. [Comandos](#comandos)
+
+## Systemd
+
+O systemd é o sistema de inicialização e **gerenciador de serviços** da maioria das distribuições Linux atuais (Ubuntu, Debian, Fedora, RHEL, Arch).
+
+Ele é o primeiro processo que o kernel inicia (PID 1) e, a partir dele:
+
+- inicia o sistema no boot, respeitando as dependências entre serviços;
+- liga, desliga e reinicia serviços (como SSH, Nginx ou Docker);
+- reinicia serviços que falham, se configurado para isso;
+- centraliza os logs, consultados com journalctl;
+- agenda tarefas com timers, uma alternativa ao cron.
 
 ## Gerenciador de pacotes
 
@@ -17,10 +30,10 @@ Obs2: na instalação, nomes que começam com lib são bibliotecas: código reut
 
 ### Repositórios
 
-O gerenciador de pacotes consulta a lista de **repositórios** configurados na sua máquina, vai até um repositório confiável, busca o pacote que você pediu, verifica a autenticidade, resolve dependências e instala tudo. O APT lê a configuração de dois lugares:
+O gerenciador de pacotes consulta a lista de endereços confiáveis, ou **repositórios**, configurados na sua máquina, para instalação. O processo é: vai até um repositório confiável, busca o pacote que você pediu, verifica a autenticidade, resolve dependências e instala tudo. O APT lê a lista de dois lugares:
 
-- `/etc/apt/sources.list`: arquivo principal, presente em versões mais antigas do Ubuntu e do Debian
-- `/etc/apt/sources.list.d/`: diretório com arquivos adicionais, um por repositório extra, podendo ter extensão `.list` ou `.sources`
+- `/etc/apt/sources.list`: arquivo principal, presente em versões mais antigas do Ubuntu e do Debian.
+- `/etc/apt/sources.list.d/`: diretório com arquivos adicionais, um por repositório extra, podendo ter extensão `.list` ou `.sources`.
     - `/etc/apt/sources.list.d/ubuntu.sources`: a partir do Ubuntu 24.04, os repositórios padrão da distribuição ficam aqui, usando o formato deb822 (chave: valor).
 
 No Ubuntu 24.04 ou mais recente, o `sources.list` costuma estar vazio. No 22.04 ou anterior, ele ainda é o arquivo principal, com uma entrada por linha. Nos dois casos, o APT lê o `sources.list` e os arquivos de `sources.list.d/`.
@@ -73,14 +86,64 @@ Canal (também chamado de suite) é uma divisão dentro de uma versão, que sepa
 - `testing`: próxima versão em preparação
 - `unstable` (`sid`): desenvolvimento contínuo
 
-## Systemd
+### GPC
 
-O systemd é o sistema de inicialização e gerenciador de serviços da maioria das distribuições Linux atuais (Ubuntu, Debian, Fedora, RHEL, Arch).
+É uma ferramenta de criptografia e assinatura digital. No APT, ela serve para garantir que os pacotes vieram mesmo de quem diz ter publicado e não foram alterados no caminho.
 
-Ele é o primeiro processo que o kernel inicia (PID 1) e, a partir dele:
+Nos repositórios fica em **signed-by** e aponta para o keyrings: /etc/apt/keyrings/docker.gpg
 
-- inicia o sistema no boot, respeitando as dependências entre serviços;
-- liga, desliga e reinicia serviços (como SSH, Nginx ou Docker);
-- reinicia serviços que falham, se configurado para isso;
-- centraliza os logs, consultados com journalctl;
-- agenda tarefas com timers, uma alternativa ao cron.
+Funciona com um par de chaves: por exemplo, o Docker assina o repositório com a chave privada, que só ele tem. Eu instalo a chave pública na minha máquina. No apt update, o APT confere a assinatura com essa chave. Se não bater, ele recusa o repositório ou avisa.
+
+## Comandos
+
+| Comando | Obs |
+| -- | -- |
+| ls /etc/apt/sources.list.d/ | Ver o que estpa configurado hoje, cada arquivo dentro desse diretório representa um repositório |
+| cat /etc/apt/sources.list.d/ubuntu.sources | Configuração do Ubuntu |
+| sudo add-apt-repository ppa:nginx/stable | Adiciona repositório |
+
+
+Comandos com apt:
+
+| Comando | Obs |
+| -- | -- |
+| sudo apt update | Baixa os índices/catálogos dos repositórios configurados |
+| sudo apt upgrade | Compara as versões disponíveis com as versões instaladas no sistema e baixa os mais recentes |
+| sudo apt update && sudo apt upgrade -y | É bom rodar os dois juntos para sempre usar os índices mais recentes |
+| sudo apt install <pacote> | Instala um pacote |
+| sudo apt --fix-broken install | Baixa dependências quebradas |
+| sudo apt remove <pacote> | Desinstala um pacote |
+| sudo apt autoremove | Remove as dependências não mais utilizadas |
+| sudo apt clean | Remove arquivos deb já instalados que ficam em cache |
+
+Ao instalar um pacote:
+```text
+┌─────────────────────────────────────────────────────────┐
+│                    Seu Servidor                         │
+│                                                         │
+│  1. apt update                                          │
+│     ┌──────────┐    ┌──────────────────┐                │
+│     │sources.  │───>│  Baixa Índices   │                │
+│     │list      │    │  (catálogos)     │                │
+│     └──────────┘    └───────┬──────────┘                │
+│                             │                           │
+│  2. apt install nginx       │                           │
+│     ┌──────────────────┐    │                           │
+│     │ Consulta Índices │<───┘                           │
+│     │ "nginx precisa   │                                │
+│     │  de libc, zlib,  │                                │
+│     │  libpcre..."     │                                │
+│     └────────┬─────────┘                                │
+│              │                                          │
+│     ┌────────▼─────────┐                                │
+│     │ Baixa .deb dos   │                                │
+│     │ repositórios     │──> /var/cache/apt/archives/    │
+│     └────────┬─────────┘                                │
+│              │                                          │
+│     ┌────────▼─────────┐                                │
+│     │ Verifica GPG     │                                │
+│     │ Instala via dpkg │──> Binários em /usr/sbin/      │
+│     │ Configura        │──> Configs em /etc/nginx/      │
+│     └──────────────────┘──> Serviço no Systemd          │
+└─────────────────────────────────────────────────────────┘
+```
