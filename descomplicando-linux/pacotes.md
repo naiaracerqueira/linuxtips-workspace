@@ -15,7 +15,9 @@ Obs: apt-get é mais antigo, apt é a mesma coisa, com algumas diferenças, mas 
 
 Obs2: na instalação, nomes que começam com lib são bibliotecas: código reutilizado por outros programas.
 
-O gerenciador de pacotes consulta a lista de repositórios configurados na sua máquina, vai até um repositório confiável, busca o pacote que você pediu, verifica a autenticidade, resolve dependências e instala tudo. O APT lê a configuração de dois lugares:
+### Repositórios
+
+O gerenciador de pacotes consulta a lista de **repositórios** configurados na sua máquina, vai até um repositório confiável, busca o pacote que você pediu, verifica a autenticidade, resolve dependências e instala tudo. O APT lê a configuração de dois lugares:
 
 - `/etc/apt/sources.list`: arquivo principal, presente em versões mais antigas do Ubuntu e do Debian
 - `/etc/apt/sources.list.d/`: diretório com arquivos adicionais, um por repositório extra, podendo ter extensão `.list` ou `.sources`
@@ -39,6 +41,38 @@ Além dos quatro componentes oficiais, existe o conceito de **PPA (Personal Pack
 
 Obs: `apt update` X `apt upgrade`: `apt update` só atualiza o índice local de pacotes disponíveis. `apt upgrade` instala as versões mais novas dos pacotes já instalados.
 
+### Codenames
+
+Cada versão da distribuição tem um apelido, usado na configuração dos repositórios, para que a máquina baixe os pacotes feitos para a versão dela:
+
+| Distribuição | Versão | Codename |
+|---|---|---|
+| Ubuntu | 22.04 LTS | `jammy` |
+| Ubuntu | 24.04 LTS | `noble` |
+| Ubuntu | 26.04 LTS | `resolute` |
+| Debian | 12 | `bookworm` |
+| Debian | 13 | `trixie` |
+
+Para ver o da máquina: `cat /etc/os-release`
+
+### Canais
+
+Canal (também chamado de suite) é uma divisão dentro de uma versão, que separa os pacotes pelo momento e pelo motivo da publicação.
+
+| Canal | Conteúdo |
+|---|---|
+| `resolute` | pacotes do lançamento da versão |
+| `resolute-security` | correções de segurança |
+| `resolute-updates` | correções e atualizações recomendadas |
+| `resolute-backports` | versões mais novas portadas para esta versão (opcionais) |
+| `resolute-proposed` | atualizações em teste (evitar em produção) |
+
+### Estágios
+
+- `stable`: versão oficial atual, indicada para produção
+- `testing`: próxima versão em preparação
+- `unstable` (`sid`): desenvolvimento contínuo
+
 ## Systemd
 
 O systemd é o sistema de inicialização e gerenciador de serviços da maioria das distribuições Linux atuais (Ubuntu, Debian, Fedora, RHEL, Arch).
@@ -50,5 +84,3 @@ Ele é o primeiro processo que o kernel inicia (PID 1) e, a partir dele:
 - reinicia serviços que falham, se configurado para isso;
 - centraliza os logs, consultados com journalctl;
 - agenda tarefas com timers, uma alternativa ao cron.
-
-
