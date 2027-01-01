@@ -1,0 +1,54 @@
+# Pacotes e SystemD
+
+1. [Gerenciador de pacotes](#gerenciador-de-pacotes)
+2. [Systemd](#systemd)
+
+## Gerenciador de pacotes
+
+Um servidor Linux sem serviços rodando é apenas um aquecedor de ambiente muito caro. A função de um servidor é servir: uma página web, uma API, um banco de dados, um cache. Para servir com confiança, você precisa dominar duas habilidades fundamentais: instalar software de forma rastreável e garantir que ele continue rodando, não importa o que aconteça.
+
+O **apt** (Advanced Package Tool) é o gerenciador de pacotes mais comum no sistemas Linux. Pacotes .deb são gerenciados pelo apt (Debian), pacotes .rpm são gerenciados pelo yum ou dnf (RedHat). Gerenciadores tornam o pacote rastreável, diferente de binários rodando manualmente no terminal (tar.gz ou zip + make install).
+
+`sudo apt install nome_do_pacote.deb`
+
+Obs: apt-get é mais antigo, apt é a mesma coisa, com algumas diferenças, mas tem mesmo efeito.
+
+Obs2: na instalação, nomes que começam com lib são bibliotecas: código reutilizado por outros programas.
+
+O gerenciador de pacotes consulta a lista de repositórios configurados na sua máquina, vai até um repositório confiável, busca o pacote que você pediu, verifica a autenticidade, resolve dependências e instala tudo. O APT lê a configuração de dois lugares:
+
+- `/etc/apt/sources.list`: arquivo principal, presente em versões mais antigas do Ubuntu e do Debian
+- `/etc/apt/sources.list.d/`: diretório com arquivos adicionais, um por repositório extra, podendo ter extensão `.list` ou `.sources`
+    - `/etc/apt/sources.list.d/ubuntu.sources`: a partir do Ubuntu 24.04, os repositórios padrão da distribuição ficam aqui, usando o formato deb822 (chave: valor).
+
+No Ubuntu 24.04 ou mais recente, o `sources.list` costuma estar vazio. No 22.04 ou anterior, ele ainda é o arquivo principal, com uma entrada por linha. Nos dois casos, o APT lê o `sources.list` e os arquivos de `sources.list.d/`.
+
+Um repositório é um servidor (ou espelho) que hospeda pacotes prontos para download. O Ubuntu não coloca tudo num repositório único; ele divide os pacotes em quatro componentes com critérios bem definidos:
+
+- Main, o core do sistema: kernel, systemd, bash, coreutils e tudo que a Canonical mantém oficialmente. Em versões LTS (Long Term Support), você recebe atualizações de segurança desses pacotes por 5 anos a partir do lançamento da versão.
+
+- Restricted: drivers proprietários que a Canonical suporta, mas cujo código-fonte é fechado. Exemplos: driver da NVIDIA, driver Wi-Fi da Broadcom. Estão aqui porque o hardware precisa deles para funcionar, mesmo que a licença não seja aberta.
+
+- Universe: mantido pela comunidade, não pela Canonical. Contém milhares de pacotes open source: Nginx, Docker, Node.js e muitos outros. Se houver um bug, quem corrige é a comunidade, não a empresa. Quando você tenta instalar um pacote e recebe "Package not found" num servidor mínimo, muitas vezes é porque o componente `universe` não está habilitado.
+
+- Multiverse: softwares com licenças restritivas ou problemáticas. Use com cuidado e leia as licenças antes de colocar qualquer coisa daqui em produção.
+
+Além dos quatro componentes oficiais, existe o conceito de **PPA (Personal Package Archive)**. Um PPA é um repositório mantido por um terceiro: um desenvolvedor, um projeto, uma empresa. O Launchpad da Canonical é a plataforma mais comum para hospedar PPAs do Ubuntu. Para adicionar um PPA:
+
+`sudo add-apt-repository ppa:nginx/stable`
+
+Obs: `apt update` X `apt upgrade`: `apt update` só atualiza o índice local de pacotes disponíveis. `apt upgrade` instala as versões mais novas dos pacotes já instalados.
+
+## Systemd
+
+O systemd é o sistema de inicialização e gerenciador de serviços da maioria das distribuições Linux atuais (Ubuntu, Debian, Fedora, RHEL, Arch).
+
+Ele é o primeiro processo que o kernel inicia (PID 1) e, a partir dele:
+
+- inicia o sistema no boot, respeitando as dependências entre serviços;
+- liga, desliga e reinicia serviços (como SSH, Nginx ou Docker);
+- reinicia serviços que falham, se configurado para isso;
+- centraliza os logs, consultados com journalctl;
+- agenda tarefas com timers, uma alternativa ao cron.
+
+
